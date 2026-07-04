@@ -1,0 +1,67 @@
+name: xiaov
+label: vivo XiaoV
+kind: platform
+version: 0.1.0
+description: >
+  Hermes platform adapter for the vivo XiaoV / VClaw WebSocket channel.
+  It reads the existing VClaw OpenClaw channel config by default and relays
+  phone messages directly into the Hermes gateway.
+author: local
+requires_env:
+  - name: XIAOV_TOKEN
+    description: "XiaoV channel token. Optional when vclaw_config_path points at a VClaw config that contains the token."
+    prompt: "XiaoV token"
+    password: true
+  - name: XIAOV_OPENID
+    description: "vivo openid. Optional when vclaw_config_path points at a VClaw config that contains the openid."
+    prompt: "vivo openid"
+    password: true
+optional_env:
+  - name: XIAOV_WS_URL
+    description: "XiaoV WebSocket URL"
+    prompt: "XiaoV WebSocket URL"
+    password: false
+  - name: XIAOV_AGENT_ID
+    description: "XiaoV agent id used in the register payload"
+    prompt: "XiaoV agent id"
+    password: false
+  - name: XIAOV_DEVICE_ID
+    description: "VClaw device id used in the register payload"
+    prompt: "XiaoV device id"
+    password: false
+  - name: XIAOV_DEVICE_NAME
+    description: "VClaw device name used in the register payload"
+    prompt: "XiaoV device name"
+    password: false
+  - name: XIAOV_UPLOAD_URL
+    description: "XiaoV file upload URL"
+    prompt: "XiaoV upload URL"
+    password: false
+  - name: XIAOV_VCLAW_HOME
+    description: "Base VClaw data directory. Optional; overrides platform-specific default discovery."
+    prompt: "VClaw data directory"
+    password: false
+  - name: XIAOV_PCSUITE_HOME
+    description: "Base vivo PC Suite data directory. Optional; overrides platform-specific default discovery."
+    prompt: "vivo PC Suite data directory"
+    password: false
+  - name: XIAOV_VCLAW_CONFIG_PATH
+    description: "Path to VClaw .openclaw/openclaw.json"
+    prompt: "VClaw OpenClaw config path"
+    password: false
+  - name: XIAOV_VCLAW_SETTINGS_PATH
+    description: "Path to VClaw settings.json"
+    prompt: "VClaw settings path"
+    password: false
+  - name: XIAOV_VCLAW_LOG_DIR
+    description: "Path to VClaw OpenClaw logs used to reuse the original XiaoV runtime registration fields"
+    prompt: "VClaw OpenClaw log directory"
+    password: false
+  - name: XIAOV_NATIVE_TOOL_PROGRESS
+    description: "Enable native XiaoV inline tool progress events. Set to false/off/0 to disable."
+    prompt: "Native XiaoV tool progress"
+    password: false
+  - name: XIAOV_ALLOW_ALL_USERS
+    description: "Allow the authenticated XiaoV upstream to talk to Hermes"
+    prompt: "Allow XiaoV upstream"
+    password: false
